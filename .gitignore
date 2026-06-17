@@ -1,0 +1,37 @@
+# Secrets - NIEMALS committen
+.env
+*.env
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Datenbank & Daten
+*.db
+*.db-wal
+*.db-shm
+backend/data/*.db
+dauertest/*.log
+
+# Logs
+*.log
+logs/
+
+# Home Assistant (enthält eigene Secrets/Tokens!)
+homeassistant/
+
+# Laufzeit-Zustände (optional)
+backend/app/alarm_state.json
+backend/app/automation_state.json
+
+# System
+.DS_Store
+
+# Firmware-Secrets (Arduino/ESP32)
+secrets.h
+arduino_secrets.h
+!*.example

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1419">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SYS23-61">
+  <title>SYS23-61 Smart-Home</title>
+  
+  <!-- PWA: Web App Manifest (Android, Chrome, Edge) -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- iOS Home Screen Icon (Apple unterstützt kein Manifest-Icon, braucht eigenes Tag) -->
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  
+  <!-- Favicon für Browser-Tab -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-row">
+    <h1 class="header-title">SYS23-61</h1>
+    <span class="header-clock" id="clock">--:--:--</span>
+  </div>
+  <div class="header-row sensor-bar">
+    <span class="sensor-indicator" id="s1-status">
+      <span class="dot"></span> sensor-01
+    </span>
+    <span class="sensor-indicator" id="s2-status">
+      <span class="dot"></span> sensor-02
+    </span>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="app-main">
+
+  <!-- VIEW: DATEN -->
+  <section class="view active" id="view-overview">
+    <div class="card sensor-card" data-sensor="co2">
+      <div class="card-label">CO₂</div>
+      <div class="card-value-row">
+        <span class="card-value" id="val-co2">--</span>
+        <span class="card-unit">ppm</span>
+      </div>
+    </div>
+    <div class="card sensor-card" data-sensor="temp">
+      <div class="card-label">Temperatur</div>
+      <div class="card-value-row">
+        <span class="card-value" id="val-temp">--</span>
+        <span class="card-unit">°C</span>
+      </div>
+    </div>
+    <div class="card sensor-card" data-sensor="hum">
+      <div class="card-label">Luftfeuchtigkeit</div>
+      <div class="card-value-row">
+        <span class="card-value" id="val-hum">--</span>
+        <span class="card-unit">%</span>
+      </div>
+    </div>
+    <div class="card sensor-card" data-sensor="lux">
+      <div class="card-label">Helligkeit</div>
+      <div class="card-value-row">
+        <span class="card-value" id="val-lux">--</span>
+        <span class="card-unit">lx</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: STOREN -->
+  <section class="view" id="view-shutter">
+    <!-- Wird per JS generiert -->
+  </section>
+
+  <!-- VIEW: LICHT 1 -->
+  <section class="view" id="view-light1">
+    <!-- Wird per JS generiert -->
+  </section>
+
+  <!-- VIEW: LICHT 2 -->
+  <section class="view" id="view-light2">
+    <!-- Wird per JS generiert -->
+  </section>
+
+</main>
+
+<!-- BOTTOM-NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="overview">
+    <span class="nav-icon">📊</span>
+    <span class="nav-label">DATEN</span>
+  </button>
+  <button class="nav-btn" data-view="shutter">
+    <span class="nav-icon">🪟</span>
+    <span class="nav-label">STOREN</span>
+  </button>
+  <button class="nav-btn" data-view="light1">
+    <span class="nav-icon">💡</span>
+    <span class="nav-label">LICHT 1</span>
+  </button>
+  <button class="nav-btn" data-view="light2">
+    <span class="nav-icon">💡</span>
+    <span class="nav-label">LICHT 2</span>
+  </button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
