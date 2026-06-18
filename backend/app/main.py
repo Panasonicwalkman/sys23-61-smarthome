@@ -14,7 +14,7 @@ from datetime import datetime
 
 from app.models import APIStatus
 from app.database import init_database, DB_PATH
-from app.routes import sensors, aktoren, automation, storen
+from app.routes import sensors, aktoren, automation, storen, storen_automation
 from app.alarm_monitor import start_alarm_monitor
 
 
@@ -58,6 +58,7 @@ async def lifespan(app: FastAPI):
     logger.info(f"Datenbank initialisiert: {DB_PATH}")
     logger.info(f"Logging in Datei: {LOG_FILE}")
     automation.start_automation()
+    storen_automation.start_storen_automation()
     start_alarm_monitor()
     yield
     logger.info("API wird beendet")
@@ -86,6 +87,7 @@ app.add_middleware(
 app.include_router(sensors.router)
 app.include_router(aktoren.router)
 app.include_router(automation.router)
+app.include_router(storen_automation.router)
 app.include_router(storen.router)
 
 # PWA-Mount: Static-Files unter /app

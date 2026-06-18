@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/storen", tags=["Storen"])
 
 # Nummer -> HA-Cover-Entitaet
 STOREN_MAP = {
-    1: "cover.storen_1",
+    1: "cover.shellyplus2pm_c049ef8a9cfc",
     2: "cover.storen_2",
     3: "cover.storen_3",
 }
